@@ -22,12 +22,14 @@ services:
     build: .
     container_name: store-app
     ports:
-      - "7000:7000"
+      - "8080:8080"
     depends_on:
       cassandra:
         condition: service_healthy
     environment:
       - JAVA_OPTS=-Xmx512m
+    command: ["--port", "8080"]
+    restart: on-failure
     networks:
       - app-network
 

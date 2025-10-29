@@ -9,6 +9,5 @@ FROM eclipse-temurin:11-jre
 WORKDIR /app
 COPY --from=build /app/target/cassandra-store-1.0-SNAPSHOT-jar-with-dependencies.jar app.jar
 COPY config.properties .
-EXPOSE 7000
+EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
-
